@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8e8e3">
+  <meta name="color-scheme" content="light">
+  <title>A Garden of Love</title>
+  <meta name="description" content="A little garden made just for you.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23fbe3e8'/%3E%3Cpath d='M32 46C14 34 18 20 27 20c4 0 5 3 5 5 0-2 1-5 5-5 9 0 13 14-5 26z' fill='%23c98494'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-intro">
+
+  <!-- soft ambient lighting -->
+  <div class="bg" aria-hidden="true">
+    <i class="bokeh b1"></i><i class="bokeh b2"></i><i class="bokeh b3"></i><i class="bokeh b4"></i>
+  </div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <!-- tap / click petals: drawn on top of everything, never catches a tap -->
+  <canvas id="tapPetals" aria-hidden="true"></canvas>
+
+  <!-- ================= PART 1 · THE OPENING ================= -->
+  <section id="intro" class="intro" aria-labelledby="introGreeting">
+    <div class="invite">
+      <svg class="corner tl" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V20C4 10 10 4 20 4h56" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 76V28C12 19 19 12 28 12h48" fill="none" stroke="currentColor" stroke-width=".5"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg>
+      <svg class="corner tr" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V20C4 10 10 4 20 4h56" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 76V28C12 19 19 12 28 12h48" fill="none" stroke="currentColor" stroke-width=".5"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg>
+      <svg class="corner bl" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V20C4 10 10 4 20 4h56" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 76V28C12 19 19 12 28 12h48" fill="none" stroke="currentColor" stroke-width=".5"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg>
+      <svg class="corner br" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 76V20C4 10 10 4 20 4h56" fill="none" stroke="currentColor" stroke-width="1"/><path d="M12 76V28C12 19 19 12 28 12h48" fill="none" stroke="currentColor" stroke-width=".5"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/></svg>
+
+      <div class="sparkles" id="introSparkles" aria-hidden="true"></div>
+
+      <div class="invite-inner">
+        <svg class="mini-flower" viewBox="-50 -50 100 100" aria-hidden="true">
+          <g fill="#f2b8c6" stroke="#c98494" stroke-width="1.2" stroke-opacity=".6">
+            <path d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(72)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(144)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(216)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(288)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/>
+          </g>
+          <circle r="6" fill="#e6cf9b"/>
+        </svg>
+        <h1 id="introGreeting" class="intro-greeting hand"></h1>
+        <div id="introLines" class="intro-lines"></div>
+        <button id="enterBtn" class="btn-gold" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE GARDEN ================= -->
+  <header class="hud" id="hud" aria-live="polite">
+    <p class="hud-count"><b id="countNow">0</b> <span class="slash">/</span> <span id="countTotal">66</span> <span id="countLabel">little reminders of my love</span></p>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0" aria-label="Flowers discovered" id="progress"><i id="progressBar"></i></div>
+    <p class="hud-bloom" id="bloomText"></p>
+  </header>
+
+  <main id="garden" class="garden" aria-label="The bouquet">
+    <div class="stage" id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="bouquet" id="bouquet"></div>
+    </div>
+    <p class="hint" id="hint">Tap a flower ♡</p>
+    <footer class="garden-foot">
+      <button id="resetBtn" class="link-btn" type="button"></button>
+    </footer>
+  </main>
+
+  <!-- floating controls -->
+  <div class="dock" id="dock">
+    <button id="surpriseBtn" class="btn-pill" type="button"></button>
+    <button id="letterBtn" class="btn-pill btn-letter" type="button" hidden></button>
+  </div>
+  <div class="fabs" id="fabs">
+    <button id="sfxBtn" class="fab fab-sm" type="button" aria-pressed="true" aria-label="Sound effects: on" title="Sound effects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="slashline" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button id="musicBtn" class="fab" type="button" aria-pressed="false" aria-haspopup="dialog" aria-label="Open the music player" title="Choose a song while you read ♡">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="16.5" cy="16" r="2.6" fill="currentColor"/></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ================= PART 3 · THE LOVE NOTE ================= -->
+  <div class="note-layer" id="noteLayer" aria-hidden="true">
+    <div class="scrim" id="noteScrim"></div>
+    <article class="note" id="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle" tabindex="-1">
+      <button class="note-close" id="noteClose" type="button" aria-label="Close note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <div class="medallion" id="noteMedal" aria-hidden="true"></div>
+      <p class="note-kicker" id="noteKicker"></p>
+      <h2 class="note-title" id="noteTitle"></h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p class="note-hello hand" id="noteHello"></p>
+      <p class="note-text" id="noteText"></p>
+      <p class="note-sign hand" id="noteSign"></p>
+    </article>
+  </div>
+
+  <!-- ================= MUSIC PLAYER (opens from the ♫ button) ================= -->
+  <div class="music-layer" id="musicLayer" aria-hidden="true">
+    <div class="scrim" id="musicScrim"></div>
+    <section class="music" id="music" role="dialog" aria-modal="true" aria-labelledby="musicHeading" tabindex="-1">
+      <button class="note-close" id="musicClose" type="button" aria-label="Close the music player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <svg class="mini-flower" viewBox="-50 -50 100 100" aria-hidden="true">
+        <g fill="#f2b8c6" stroke="#c98494" stroke-width="1.2" stroke-opacity=".6">
+          <path d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(72)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(144)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(216)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(288)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/>
+        </g>
+        <circle r="6" fill="#e6cf9b"/>
+      </svg>
+      <h2 class="music-heading" id="musicHeading">Choose a song while you read ♡</h2>
+
+      <div class="music-art" id="musicArt" aria-hidden="true"></div>
+      <p class="music-song" id="musicSong">&nbsp;</p>
+      <p class="music-artist" id="musicArtist">&nbsp;</p>
+      <p class="music-status" id="musicStatus" role="status" aria-live="polite"></p>
+
+      <div class="music-progress">
+        <input class="seek" id="musicSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="Song progress">
+        <div class="music-times"><span id="musicElapsed">0:00</span><span id="musicTotal">--:--</span></div>
+      </div>
+
+      <div class="music-controls">
+        <button class="mbtn" id="musicPrev" type="button" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 5.5v13L9 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+        <button class="mbtn mbtn-play" id="musicPlay" type="button" aria-label="Play">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.4" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.4" fill="currentColor"/></svg>
+        </button>
+        <button class="mbtn" id="musicNext" type="button" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5.5v13L15 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <ol class="playlist" id="playlist" aria-label="Playlist"></ol>
+    </section>
+  </div>
+
+  <!-- ================= PART 6 · FINALE ================= -->
+  <section class="finale" id="finale" aria-hidden="true" aria-label="The final letter">
+    <div class="finale-glow" aria-hidden="true"></div>
+    <div class="finale-intro" id="finaleIntro">
+      <div id="finaleLines" class="finale-lines"></div>
+      <button class="btn-gold" id="finaleOpen" type="button"></button>
+    </div>
+    <article class="letter" id="letter" tabindex="-1">
+      <div class="letter-scroll" id="letterScroll">
+        <svg class="mini-flower" viewBox="-50 -50 100 100" aria-hidden="true">
+          <g fill="#f2b8c6" stroke="#c98494" stroke-width="1.2" stroke-opacity=".6">
+            <path d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(72)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(144)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(216)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/><path transform="rotate(288)" d="M0 0C-16-8-16-34 0-40 16-34 16-8 0 0Z"/>
+          </g><circle r="6" fill="#e6cf9b"/>
+        </svg>
+        <h2 class="letter-title" id="letterTitle"></h2>
+        <div class="rule" aria-hidden="true"><i></i></div>
+        <div id="letterBody"></div>
+        <p class="letter-closing hand" id="letterClosing"></p>
+        <p class="letter-sign hand" id="letterSign"></p>
+        <button class="btn-gold btn-small" id="finaleBack" type="button"></button>
+      </div>
+    </article>
+  </section>
+
+  <!-- confirmation (rediscover) -->
+  <div class="confirm" id="confirm" aria-hidden="true">
+    <div class="scrim" id="confirmScrim"></div>
+    <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmBody"></p>
+      <div class="confirm-actions">
+        <button class="btn-gold btn-small" id="confirmNo" type="button"></button>
+        <button class="link-btn" id="confirmYes" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;font-family:Georgia,serif;background:#fbf3ea;color:#5b3a45">This little garden needs JavaScript to bloom. Please turn it on and refresh. ♡</p></noscript>
+
+  <!-- Order matters: config first (all your personal text lives there) -->
+  <script src="config.js"></script>
+  <script src="flowers.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
