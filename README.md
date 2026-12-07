@@ -104,3 +104,5 @@ All 66 are individually drawn (no emoji, no stock photos), each with its own pet
 red/pink/white/lavender/yellow roses, peony, tulip, sunflower, gerbera, daisy, pink/white/stargazer lilies, phalaenopsis and cattleya orchids, hydrangea, carnation, ranunculus, dahlia, chrysanthemum, anemone, camellia, gardenia, magnolia, cherry blossom, lotus, forget-me-not, bluebell, lavender, iris, poppy, sweet pea, freesia, baby's breath, foxglove, delphinium, cosmos, zinnia, calla lily, hibiscus, plumeria, wisteria, lilac, primrose, pansy, violet, snowdrop, marigold, aster, larkspur, bellflower, buttercup, hellebore, protea, sweet william, alstroemeria, Persian buttercup (Ranunculus asiaticus), gloriosa lily, scabiosa, lisianthus, poppy anemone (Anemone coronaria), bleeding heart, stock, yarrow, Queen Anne's lace, and celosia.
 
 Made with love. ♡
+
+Website redeployment
